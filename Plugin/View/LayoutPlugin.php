@@ -59,7 +59,9 @@ class LayoutPlugin
 
         $layoutReflection = new \ReflectionClass($this->layout);
         $structureProp = $layoutReflection->getProperty('structure');
-        $structureProp->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $structureProp->setAccessible(true);
+        }
         $this->structure = $structureProp->getValue($this->layout);
     }
 
